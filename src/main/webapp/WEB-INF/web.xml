@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>EventSphere - Online Event Management System</display-name>
+    <description>Enterprise Event Management System Built with Java 25, Servlets, and JSP</description>
+
+    <!-- Welcome File List -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- Authentication and Role-Based Access Control Filter -->
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>com.eventsphere.filter.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Core Authentication Servlets -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.eventsphere.servlet.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>com.eventsphere.servlet.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <!-- Administrator Module Servlets -->
+    <servlet>
+        <servlet-name>AdminDashboardServlet</servlet-name>
+        <servlet-class>com.eventsphere.servlet.AdminDashboardServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminDashboardServlet</servlet-name>
+        <url-pattern>/admin/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminUserServlet</servlet-name>
+        <servlet-class>com.eventsphere.servlet.AdminUserServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminUserServlet</servlet-name>
+        <url-pattern>/admin/users</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminEventServlet</servlet-name>
+        <servlet-class>com.eventsphere.servlet.AdminEventServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminEventServlet</servlet-name>
+        <url-pattern>/admin/events</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminStatisticsServlet</servlet-name>
+        <servlet-class>com.eventsphere.servlet.AdminStatisticsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminStatisticsServlet</servlet-name>
+        <url-pattern>/admin/statistics</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminSettingsServlet</servlet-name>
+        <servlet-class>com.eventsphere.servlet.AdminSettingsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminSettingsServlet</servlet-name>
+        <url-pattern>/admin/settings</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminActivityServlet</servlet-name>
+        <servlet-class>com.eventsphere.servlet.AdminActivityServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminActivityServlet</servlet-name>
+        <url-pattern>/admin/activity</url-pattern>
+    </servlet-mapping>
+
+    <!-- Organizer Module Servlets -->
+    <servlet>
+        <servlet-name>OrganizerDashboardServlet</servlet-name>
+        <servlet-class>com.eventsphere.servlet.OrganizerDashboardServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>OrganizerDashboardServlet</servlet-name>
+        <url-pattern>/organizer/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>OrganizerEventServlet</servlet-name>
+        <servlet-class>com.eventsphere.servlet.OrganizerEventServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>OrganizerEventServlet</servlet-name>
+        <url-pattern>/organizer/events</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>OrganizerEventServlet</servlet-name>
+        <url-pattern>/organizer/events/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>OrganizerEventServlet</servlet-name>
+        <url-pattern>/organizer/event</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AttendeeDashboardServlet</servlet-name>
+        <servlet-class>com.eventsphere.servlet.AttendeeDashboardServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AttendeeDashboardServlet</servlet-name>
+        <url-pattern>/attendee/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <!-- Session Configuration -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>false</secure>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <!-- Error Pages -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/access-denied.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/index.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+
+</web-app>

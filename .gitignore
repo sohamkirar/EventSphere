@@ -1,0 +1,23 @@
+# Build artifacts
+target/
+*.war
+*.jar
+*.class
+
+# Environment & local credentials
+src/main/resources/db.properties
+db.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE configurations
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.sublime-project
+*.sublime-workspace
