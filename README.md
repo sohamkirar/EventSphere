@@ -1,167 +1,47 @@
-EventSphere --- Online Event Management System
-An enterprise-style academic web application for managing events,
-registrations, ticketing, and administrative workflows.
-. Project Overview
-EventSphere connects event organizers, attendees, and system
-administrators through a centralized event management platform. It
-supports event scheduling, ticket tiers, attendee tracking, and activity
-logging.
-Core Roles
-- Administrator: Manage users and roles, review event submissions,
-  monitor system activity, and inspect audit logs.
-- Event Organizer: Create and manage events, configure venues and
-  ticket options, track attendee registrations, and coordinate
-  attendee communications.
-- Attendee: Discover events, select tickets, register for events,
-  review registration details, and view notifications.
-. Technology Stack
-Technologies Used
-- Language: Java 25
-- Build Tool: Apache Maven
-- Web Container: Apache Tomcat 10.1
-- Web Layer: Jakarta Servlets 6.0 and JSP 3.1
-- Template Tags: Jakarta Standard Tag Library (JSTL) 3.0
-- Database: MySQL 8.0+
-- Database Access: JDBC
-- Frontend: HTML5, CSS3, Bootstrap 5.3, and Bootstrap Icons
-Project Constraints
-The project is designed around core Java, Servlets, JSP, and JDBC rather
-than frameworks such as Spring Boot, Spring MVC, Hibernate/JPA, React,
-Node.js, Express, or MongoDB.
-. Architecture
-The application follows an MVC-style, layered design that separates
-presentation, request handling, business logic, and database access.
-JSP / HTML / CSS / Bootstrap
-             │
-             ▼
-     Jakarta Servlets
-       (Controllers)
-             │
-             ▼
-       Service Layer
-      (Business Logic)
-             │
-             ▼
-          DAO Layer
-      (Data Access)
-             │
-             ▼
-           JDBC
-             │
-             ▼
-       MySQL Database
-. Project Structure
-The main project files and application layers are organized under the
-Maven project structure.
-event sphere/
-├── pom.xml
-├── database.sql
-├── README.md
-└── src/
-    └── main/
-        ├── java/
-        │   └── com/
-        │       └── eventsphere/
-        │           ├── model/
-        │           ├── dao/
-        │           ├── service/
-        │           ├── servlet/
-        │           ├── exception/
-        │           ├── util/
-        │           └── filter/
-        ├── resources/
-        │   └── db.properties
-        └── webapp/
-            ├── WEB-INF/
-            │   ├── web.xml
-            │   └── views/
-            ├── assets/
-            │   ├── css/
-            │   └── js/
-            └── index.jsp
-The structure above describes the intended organization. Check the
-repository before assuming every listed package or file is present.
+EventSphere — Online Event Management System
+EventSphere is a Java web application for managing an event from submission through registration. An organizer sets the venue, schedule and ticket limits. An administrator reviews the listing before it goes public. Attendees can then find the event, choose a pass and return to their dashboard to check their registration.
 
-🎓 Core Java Concepts
-  Concept                             Application in EventSphere
-  Object-Oriented Programming         Modeling users, events, and
-                                      ticket-related entities
-  Encapsulation                       Controlling access to fields
-                                      through class methods
-  Inheritance and Polymorphism        Supporting role-specific behavior
-                                      and access rules
-  Interfaces                          Defining contracts between services
-                                      and data-access components
-  Exception Handling                  Handling validation,
-                                      authentication, and database
-                                      failures
-  Collections and Generics            Managing typed groups of users,
-                                      events, and tickets
-  Multithreading and Synchronization  Coordinating concurrent operations
-                                      where required
-  JDBC                                Executing parameterized SQL queries
-                                      and managing database transactions
-  Servlets and Filters                Handling HTTP requests, sessions,
-                                      and access control
-  JSP and JSTL                        Rendering server-side pages and
-                                  dynamic data
-🚀 Setup and Execution
-1. Prerequisites
-Install and configure:
-- Java Development Kit compatible with the project's configured Java
-  version
-- Apache Maven
-- MySQL 8.0 or later
-- Apache Tomcat 10.1
-2. Configure the Database
-1. Start your MySQL server.
-2. Create or initialize the database using the supplied database.sql
-   script.
-3. Check the database connection settings used by the application.
-4. Update the connection URL, username, and password in the project's
-   actual database configuration file.
-Example MySQL command:
-mysql -u root -p < database.sql
-Example JDBC URL:
-db.url=jdbc:mysql://localhost:3306/eventsphere_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-db.username=root
-db.password=your_password
-Configuration property names and file locations can vary. Match these
-examples to the configuration already present in the project, and
-never commit real database passwords.
+Team Campus Coders · GUVI × HCL academic project
 
-3. Build the Project
-From the directory containing pom.xml, run:
-mvn clean package
-The WAR file is normally generated under target/. For this project,
-the expected artifact is:
-target/eventsphere.war
-4. Deploy to Tomcat
-Copy the generated WAR file into the Tomcat webapps directory:
-cp target/eventsphere.war <TOMCAT_HOME>/webapps/
-Start Tomcat:
-macOS / Linux
-<TOMCAT_HOME>/bin/startup.sh
-Windows
-<TOMCAT_HOME>\bin\startup.bat
-Then open:
-http://localhost:8080/eventsphere/
-. Security Considerations
-- Use parameterized PreparedStatement queries to help prevent SQL
-  injection.
-- Protect authenticated pages with appropriate session and role
-  checks.
-- Configure session-cookie protections such as HttpOnly where
-  appropriate.
-- Store credentials outside source control and use
-  environment-specific configuration.
-- Use a modern password-hashing algorithm with a unique salt for
-  stored passwords.
-- Validate user input on the server, even when client-side validation
-  is present.
-. Team
-Campus Coders
-. Project Status
-EventSphere is being developed iteratively. Available modules and
-workflows should be verified against the current repository and running
-application before each release.
+Open the live website · View the source code
+Try the live demo
+1. Open the homepage and browse the featured-event carousel.
+2. Select Explore Events to search by title, venue or description, or filter by category.
+3. Open an event to inspect its venue and ticket options. Sign in as an attendee to register and view your passes.
+What changed in Review 2
+Area	Improvement
+Event discovery	A redesigned public homepage, interactive featured-event carousel and searchable catalog of approved events.
+Role dashboards	Dedicated views for event approvals, ticket allocation and attendee registration history.
+Database	The cloud deployment connects to PostgreSQL on Supabase through JDBC.
+Deployment	GitHub tracks source changes. Maven builds the WAR, Docker packages it with Tomcat, and Render hosts the public site.
+
+
+Roles and features
+Role	What the user can do
+Administrator	Manage users and roles, approve event submissions, review platform statistics, inspect activity logs and change system settings.
+Event organizer	Create and edit events, set ticket-tier prices and quotas, track remaining passes and view confirmed attendees.
+Attendee	Discover approved events, choose a ticket tier, register, review registration and purchase records, and read notifications.
+
+Architecture
+EventSphere uses server-rendered pages and an MVC-style Java backend. For example, when an administrator approves an event, a servlet handles the request, the service layer applies the approval rules, and a data access object updates the event through JDBC. The public catalog can then display the approved listing.
+Layer	Technologies and responsibilities
+Views	JSP 3.1, JSTL 3.0, HTML5, CSS3, Bootstrap 5.3 and Bootstrap Icons render the catalog, forms and dashboards.
+Request handling	Jakarta Servlets 6.0 handle HTTP requests. Filters check sessions and role access for protected pages.
+Application logic	Java 25 models and services represent users, events and tickets and coordinate event and registration workflows.
+Persistence	Data access objects use JDBC to query and update relational records. PostgreSQL on Supabase serves the cloud deployment.
+Build and runtime	Apache Maven packages the project as a WAR. Apache Tomcat 10.1 runs it locally or inside the Docker container.
+
+
+Where to find the code
+Path	Contents
+pom.xml	Build configuration, dependencies and WAR packaging
+src/main/java/com/eventsphere/	Java models, servlets, filters, services, data access and database connection code
+src/main/webapp/	Public entry point, frontend assets and server-rendered views under WEB-INF/views/
+Dockerfile	Container build and Tomcat runtime configuration
+
+
+
+Future work
+- Run the database-dependent tests against a dedicated test database.
+- Add an end-to-end test that follows an event from organizer submission through approval to attendee registration.
+- Validate payment handling before enabling real transactions.
