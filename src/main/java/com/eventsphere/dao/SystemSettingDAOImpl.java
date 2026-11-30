@@ -114,7 +114,7 @@ public class SystemSettingDAOImpl implements SystemSettingDAO {
             throw new IllegalArgumentException("SystemSetting cannot be null");
         }
         String sql = "INSERT INTO system_settings (setting_key, setting_value, description) VALUES (?, ?, ?) " +
-                     "ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value), description = VALUES(description)";
+                     "ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value, description = EXCLUDED.description";
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {

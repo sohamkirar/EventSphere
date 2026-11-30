@@ -106,17 +106,7 @@
                 </button>
             </form>
 
-            <!-- Academic Evaluation / Demo Credentials Reference -->
-            <div class="demo-credentials-box text-secondary">
-                <div class="fw-bold mb-1 text-dark">
-                    <i class="bi bi-info-circle-fill text-primary me-1"></i> Demo Evaluation Accounts
-                </div>
-                <div class="d-flex flex-column gap-1 small mt-2">
-                    <div><b>Admin:</b> <code>admin@eventsphere.edu</code> &bull; <code>Admin@123</code></div>
-                    <div><b>Organizer:</b> <code>organizer@eventsphere.edu</code> &bull; <code>Organizer@123</code></div>
-                    <div><b>Attendee:</b> <code>attendee@eventsphere.edu</code> &bull; <code>Attendee@123</code></div>
-                </div>
-            </div>
+            
         </div>
     </main>
 

@@ -83,7 +83,7 @@
                             <span class="tech-pill"><span class="tech-pill-dot bg-info"></span>Jakarta Servlets 6.0</span>
                             <span class="tech-pill"><span class="tech-pill-dot bg-warning"></span>JSP 3.1 &amp; JSTL</span>
                             <span class="tech-pill"><span class="tech-pill-dot bg-secondary"></span>Apache Tomcat 10.1</span>
-                            <span class="tech-pill"><span class="tech-pill-dot bg-danger"></span>JDBC &amp; MySQL</span>
+                            <span class="tech-pill"><span class="tech-pill-dot bg-danger"></span>JDBC &amp; PostgreSQL (Supabase)</span>
                             <span class="tech-pill"><span class="tech-pill-dot bg-success"></span>Bootstrap 5</span>
                         </div>
                     </div>
@@ -212,7 +212,7 @@
                                 <div class="col-md">
                                     <div class="p-3 bg-light rounded-3 border">
                                         <div class="fw-bold text-danger">Persistence</div>
-                                        <div class="small text-muted">MySQL Database</div>
+                                        <div class="small text-muted">PostgreSQL (Supabase) Database</div>
                                     </div>
                                 </div>
                             </div>

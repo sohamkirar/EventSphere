@@ -14,16 +14,16 @@ import static org.junit.jupiter.api.Assertions.*;
 public class DBConnectionTest {
 
     @Test
-    @DisplayName("Verify MySQL JDBC Driver is registered and loaded")
+    @DisplayName("Verify PostgreSQL JDBC Driver is registered and loaded")
     public void testDriverRegistration() {
-        assertTrue(DBConnection.isDriverLoaded(), "MySQL JDBC Driver (com.mysql.cj.jdbc.Driver) must be loaded.");
+        assertTrue(DBConnection.isDriverLoaded(), "PostgreSQL JDBC Driver (com.mysql.cj.jdbc.Driver) must be loaded.");
     }
 
     @Test
     @DisplayName("Verify database configuration parameters are populated")
     public void testConfigurationParameters() {
         assertNotNull(DBConnection.getJdbcUrl(), "JDBC URL should be resolved.");
-        assertTrue(DBConnection.getJdbcUrl().startsWith("jdbc:mysql://"), "JDBC URL should target MySQL protocol.");
+        assertTrue(DBConnection.getJdbcUrl().startsWith("jdbc:postgresql://"), "JDBC URL should target PostgreSQL protocol.");
         assertNotNull(DBConnection.getJdbcUsername(), "JDBC Username should be resolved.");
     }
 
@@ -50,8 +50,8 @@ public class DBConnectionTest {
                 fail("Live database test failed: " + e.getMessage());
             }
         } else {
-            System.out.println("Notice: Local MySQL server is not currently reachable with test credentials. Skipping live ping assertion.");
-            Assumptions.assumeTrue(isConnected, "Local MySQL server is offline; skipping live execution.");
+            System.out.println("Notice: Local PostgreSQL server is not currently reachable with test credentials. Skipping live ping assertion.");
+            Assumptions.assumeTrue(isConnected, "Local PostgreSQL server is offline; skipping live execution.");
         }
     }
 }

@@ -29,7 +29,7 @@ public final class DBConnection {
 
     private static final Logger LOGGER = Logger.getLogger(DBConnection.class.getName());
     private static final String CONFIG_FILE = "db.properties";
-    private static final String DRIVER_CLASS = "com.mysql.cj.jdbc.Driver";
+    private static final String DRIVER_CLASS = "org.postgresql.Driver";
 
     private static String jdbcUrl;
     private static String jdbcUsername;
@@ -71,14 +71,14 @@ public final class DBConnection {
 
         // Default URL if none provided
         if (jdbcUrl == null || jdbcUrl.trim().isEmpty()) {
-            jdbcUrl = "jdbc:mysql://localhost:3306/eventsphere_db";
+            jdbcUrl = "jdbc:postgresql://localhost:5432/postgres";
         }
 
         // 3. Resolve Username
         String envUser = System.getenv("DB_USERNAME");
         if (envUser == null) envUser = System.getenv("EVENTSPHERE_DB_USERNAME");
         String sysUser = System.getProperty("db.username");
-        jdbcUsername = sysUser != null ? sysUser : (envUser != null ? envUser : fileProps.getProperty("db.username", "root"));
+        jdbcUsername = sysUser != null ? sysUser : (envUser != null ? envUser : fileProps.getProperty("db.username", "postgres"));
 
         // 4. Resolve Password
         String envPass = System.getenv("DB_PASSWORD");
@@ -93,15 +93,15 @@ public final class DBConnection {
     }
 
     /**
-     * Loads and registers the MySQL Connector/J driver.
+     * Loads and registers the PostgreSQL JDBC driver.
      */
     private static void loadDriver() {
         try {
             Class.forName(DRIVER_CLASS);
             driverLoaded = true;
-            LOGGER.fine("DBConnection: MySQL Connector/J driver loaded successfully.");
+            LOGGER.fine("DBConnection: PostgreSQL JDBC driver loaded successfully.");
         } catch (ClassNotFoundException e) {
-            LOGGER.log(Level.SEVERE, "DBConnection: MySQL JDBC Driver (" + DRIVER_CLASS + ") not found in classpath.", e);
+            LOGGER.log(Level.SEVERE, "DBConnection: PostgreSQL JDBC Driver (" + DRIVER_CLASS + ") not found in classpath.", e);
         }
     }
 
@@ -115,7 +115,7 @@ public final class DBConnection {
         if (!driverLoaded) {
             loadDriver();
             if (!driverLoaded) {
-                throw new DatabaseException("MySQL JDBC Driver could not be loaded. Ensure mysql-connector-j is in classpath.");
+                throw new DatabaseException("PostgreSQL JDBC Driver could not be loaded. Ensure postgresql is in classpath.");
             }
         }
 
@@ -127,13 +127,14 @@ public final class DBConnection {
             connectionProps.put("password", jdbcPassword);
         }
 
-        // Recommended MySQL Connector/J connection properties
-        connectionProps.put("allowPublicKeyRetrieval", "true");
-        connectionProps.put("useSSL", "false");
-        connectionProps.put("serverTimezone", "UTC");
-        connectionProps.put("characterEncoding", "UTF-8");
+        // Recommended PostgreSQL JDBC connection properties
+        
+        
+        
+        
 
         try {
+            connectionProps.put("sslmode", "require");
             return DriverManager.getConnection(jdbcUrl, connectionProps);
         } catch (SQLException e) {
             LOGGER.log(Level.SEVERE, "DBConnection: Connection failure to " + jdbcUrl + " (User: " + jdbcUsername + ")", e);
@@ -240,7 +241,7 @@ public final class DBConnection {
         } catch (Exception e) {
             System.err.println("STATUS: Connection Failed! [ERROR]");
             System.err.println("Message: " + e.getMessage());
-            System.err.println("Hint: Verify that MySQL is running and your credentials in src/main/resources/db.properties are correct.");
+            System.err.println("Hint: Verify that PostgreSQL is running and your credentials in src/main/resources/db.properties are correct.");
         }
         System.out.println("==================================================");
     }

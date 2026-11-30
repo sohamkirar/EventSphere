@@ -21,3 +21,8 @@ Thumbs.db
 .classpath
 *.sublime-project
 *.sublime-workspace
+
+# Production secrets
+.env
+.env.*
+**/db.properties
