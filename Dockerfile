@@ -14,7 +14,9 @@ FROM tomcat:10.1-jdk25-temurin
 
 RUN rm -rf /usr/local/tomcat/webapps/*
 
-COPY --from=build /app/target/eventsphere.war /usr/local/tomcat/webapps/eventsphere.war
+RUN sed -i 's/port="8005"/port="-1"/' /usr/local/tomcat/conf/server.xml
+
+COPY --from=build /app/target/eventsphere.war /usr/local/tomcat/webapps/ROOT.war
 
 EXPOSE 8080
 
