@@ -3,51 +3,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Access Denied - EventSphere</title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <!-- EventSphere Custom CSS -->
-    <link href="${pageContext.request.contextPath}/assets/css/style.css" rel="stylesheet">
+    <title>Access Denied — EventSphere</title>
+    <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 </head>
-<body class="bg-light d-flex flex-column min-vh-100 justify-content-center align-items-center">
+<body class="es-body">
 
-    <div class="card shadow-sm border p-4 text-center" style="max-width: 480px; border-radius: 16px;">
-        <div class="mb-3">
-            <span class="d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger rounded-circle" style="width: 70px; height: 70px;">
-                <i class="bi bi-shield-x fs-1"></i>
-            </span>
+    <%@ include file="/WEB-INF/views/fragments/navbar.jspf" %>
+
+    <main id="main-content" class="container py-5 d-flex align-items-center justify-content-center" style="min-height: calc(100vh - 200px);">
+        <div class="es-panel-glass p-4 p-md-5 text-center" style="max-width: 520px; width: 100%;">
+            <div class="es-category-icon mx-auto mb-4" style="width: 64px; height: 64px; background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.35); color: #fca5a5;">
+                <i class="bi bi-shield-x fs-2"></i>
+            </div>
+            <h1 class="es-display fw-bold h3 text-white mb-2">Access Denied</h1>
+            <p class="small mb-4" style="color: var(--es-text-muted); line-height: 1.65;">
+                You do not possess the required authorization permissions to access this resource.
+            </p>
+
+            <c:if test="${not empty sessionScope.user}">
+                <div class="p-3 rounded-3 small mb-4" style="background: rgba(255,255,255,0.04); border: 1px solid var(--es-border); color: var(--es-text-soft);">
+                    Signed in as <strong><c:out value="${sessionScope.user.name}" /></strong>
+                    (<span style="color: #d8b4fe;"><c:out value="${sessionScope.user.role.displayName}" /></span>)
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="${pageContext.request.contextPath}${sessionScope.user.role.dashboardUrl}" class="es-btn es-btn-primary es-btn-sm">
+                        <i class="bi bi-grid-1x2-fill"></i> Return to Dashboard
+                    </a>
+                    <a href="${pageContext.request.contextPath}/logout" class="es-btn es-btn-danger-glass es-btn-sm">
+                        <i class="bi bi-box-arrow-right"></i> Sign Out
+                    </a>
+                </div>
+            </c:if>
+
+            <c:if test="${empty sessionScope.user}">
+                <a href="${pageContext.request.contextPath}/login" class="es-btn es-btn-primary es-btn-sm">
+                    <i class="bi bi-box-arrow-in-right"></i> Go to Sign In
+                </a>
+            </c:if>
         </div>
-        <h3 class="fw-bold text-dark mb-2">Access Denied</h3>
-        <p class="text-muted small mb-4">
-            You do not possess the required authorization permissions to access this resource.
-        </p>
+    </main>
 
-        <c:if test="${not empty sessionScope.user}">
-            <div class="alert alert-secondary py-2 small mb-4">
-                Signed in as: <b><c:out value="${sessionScope.user.name}" /></b>
-                (<span class="badge bg-dark"><c:out value="${sessionScope.user.role.displayName}" /></span>)
-            </div>
-
-            <div class="d-flex justify-content-center gap-2">
-                <a href="${pageContext.request.contextPath}${sessionScope.user.role.dashboardUrl}" class="btn btn-primary btn-sm">
-                    <i class="bi bi-speedometer2 me-1"></i> Return to Your Dashboard
-                </a>
-                <a href="${pageContext.request.contextPath}/logout" class="btn btn-outline-danger btn-sm">
-                    <i class="bi bi-box-arrow-right me-1"></i> Sign Out
-                </a>
-            </div>
-        </c:if>
-
-        <c:if test="${empty sessionScope.user}">
-            <a href="${pageContext.request.contextPath}/login" class="btn btn-primary btn-sm">
-                <i class="bi bi-box-arrow-in-right me-1"></i> Go to Sign In
-            </a>
-        </c:if>
-    </div>
-
+    <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>
 </body>
 </html>

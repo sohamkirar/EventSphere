@@ -113,12 +113,18 @@ public class AuthFilter implements Filter {
                 || path.equals("/index.jsp")
                 || path.equals("/login")
                 || path.equals("/login.jsp")
+                || path.equals("/register")
+                || path.equals("/events")
+                || path.startsWith("/events/")
+                || path.equals("/event")
                 || path.equals("/logout")
                 || path.equals("/access-denied.jsp")
                 || path.endsWith(".css")
                 || path.endsWith(".js")
                 || path.endsWith(".png")
                 || path.endsWith(".jpg")
+                || path.endsWith(".webp")
+                || path.endsWith(".woff2")
                 || path.endsWith(".svg")
                 || path.endsWith(".ico");
     }

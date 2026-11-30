@@ -1,57 +1,44 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" isErrorPage="true" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" isErrorPage="true" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Server Error - EventSphere</title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link href="${pageContext.request.contextPath}/assets/css/style.css" rel="stylesheet">
+    <title>Unexpected Error — EventSphere</title>
+    <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 </head>
-<body class="bg-light d-flex align-items-center justify-content-center min-vh-100">
-    <div class="container text-center py-5">
-        <div class="row justify-content-center">
-            <div class="col-md-7 col-lg-5">
-                <div class="card border-0 shadow rounded-4 p-4 p-md-5">
-                    <div class="mb-4">
-                        <div class="d-inline-flex p-3 bg-danger bg-opacity-10 text-danger rounded-circle">
-                            <i class="bi bi-exclamation-triangle-fill fs-1"></i>
-                        </div>
-                    </div>
-                    <h3 class="fw-bold mb-2">Unexpected System Error</h3>
-                    <p class="text-muted small mb-4">
-                        An error occurred while processing your request. The system administrator has been notified via diagnostic telemetry.
-                    </p>
-                    <c:if test="${not empty pageContext.exception}">
-                        <div class="alert alert-danger text-start small mb-4">
-                            <strong>Diagnostic:</strong> <c:out value="${pageContext.exception.message}" />
-                        </div>
-                    </c:if>
-                    <div class="d-flex justify-content-center gap-2">
-                        <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm px-3">
-                            <i class="bi bi-arrow-left me-1"></i> Go Back
+<body class="es-body">
+
+    <%@ include file="/WEB-INF/views/fragments/navbar.jspf" %>
+
+    <main id="main-content" class="container py-5 d-flex align-items-center justify-content-center" style="min-height: calc(100vh - 200px);">
+        <div class="es-panel-glass p-4 p-md-5 text-center" style="max-width: 520px; width: 100%;">
+            <div class="es-category-icon mx-auto mb-4" style="width: 64px; height: 64px; background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.35); color: #fca5a5;">
+                <i class="bi bi-exclamation-triangle-fill fs-2"></i>
+            </div>
+            <h1 class="es-display fw-bold h3 text-white mb-2">Unexpected System Error</h1>
+            <p class="small mb-4" style="color: var(--es-text-muted); line-height: 1.65;">
+                We encountered an issue while processing your request. Please try again or return to the homepage.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="javascript:history.back()" class="es-btn es-btn-glass es-btn-sm">
+                    <i class="bi bi-arrow-left"></i> Go Back
+                </a>
+                <c:choose>
+                    <c:when test="${not empty sessionScope.user}">
+                        <a href="${pageContext.request.contextPath}${sessionScope.user.role.dashboardUrl}" class="es-btn es-btn-primary es-btn-sm">
+                            <i class="bi bi-grid-1x2-fill"></i> Return to Dashboard
                         </a>
-                        <c:choose>
-                            <c:when test="${sessionScope.user.role == 'ADMIN'}">
-                                <a href="${pageContext.request.contextPath}/admin/dashboard" class="btn btn-primary btn-sm px-3">
-                                    <i class="bi bi-speedometer2 me-1"></i> Admin Dashboard
-                                </a>
-                            </c:when>
-                            <c:otherwise>
-                                <a href="${pageContext.request.contextPath}/" class="btn btn-primary btn-sm px-3">
-                                    <i class="bi bi-house-door me-1"></i> Home
-                                </a>
-                            </c:otherwise>
-                        </c:choose>
-                    </div>
-                </div>
+                    </c:when>
+                    <c:otherwise>
+                        <a href="${pageContext.request.contextPath}/" class="es-btn es-btn-primary es-btn-sm">
+                            <i class="bi bi-house-door"></i> Home
+                        </a>
+                    </c:otherwise>
+                </c:choose>
             </div>
         </div>
-    </div>
+    </main>
+
+    <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>
 </body>
 </html>

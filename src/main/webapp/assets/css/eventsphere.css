@@ -1,0 +1,1302 @@
+/* ==========================================================================
+   EventSphere — Cinematic Event Discovery & Ticket Booking Design System
+   Palette: Midnight Black (#07060b), Deep Purple (#141024),
+            Electric Violet (#7c3aed / #8b5cf6), Magenta (#d946ef), White
+   ========================================================================== */
+
+:root {
+    --es-bg: #07060b;
+    --es-bg-elevated: #0d0b16;
+    --es-surface: #141024;
+    --es-surface-2: #1c1633;
+    --es-surface-glass: rgba(20, 16, 36, 0.72);
+    --es-violet: #7c3aed;
+    --es-violet-bright: #8b5cf6;
+    --es-magenta: #d946ef;
+    --es-pink: #ec4899;
+    --es-emerald: #10b981;
+    --es-amber: #f59e0b;
+    --es-crimson: #ef4444;
+    --es-text: #f8f7fc;
+    --es-text-soft: #d5d0e6;
+    --es-text-muted: #9890b3;
+    --es-border: rgba(255, 255, 255, 0.10);
+    --es-border-strong: rgba(255, 255, 255, 0.18);
+    --es-border-violet: rgba(139, 92, 246, 0.40);
+    --es-radius-sm: 10px;
+    --es-radius-md: 16px;
+    --es-radius-lg: 24px;
+    --es-shadow-card: 0 20px 50px rgba(0, 0, 0, 0.55);
+    --es-shadow-glow: 0 0 40px rgba(124, 58, 237, 0.25);
+    --es-font-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+    --es-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --es-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--es-bg);
+    color-scheme: dark;
+}
+
+body.es-body {
+    font-family: var(--es-font-sans);
+    background-color: var(--es-bg);
+    color: var(--es-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* Accessibility Skip Link & Focus */
+.es-skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 9999;
+    background: var(--es-violet);
+    color: #fff;
+    padding: 0.65rem 1.15rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.es-skip-link:focus {
+    top: 1rem;
+}
+
+:focus-visible {
+    outline: 2px solid var(--es-magenta);
+    outline-offset: 2px;
+}
+
+/* Typography Helpers */
+.es-display {
+    font-family: var(--es-font-display);
+    letter-spacing: -0.03em;
+}
+
+.es-mono {
+    font-family: var(--es-font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.es-text-accent {
+    background: linear-gradient(110deg, #c084fc 0%, #d946ef 55%, #f472b6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.es-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c4b5fd;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(124, 58, 237, 0.14);
+    border: 1px solid rgba(139, 92, 246, 0.32);
+}
+
+/* Floating Glassmorphism Navbar */
+.es-navbar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    padding: 0.85rem 1rem 0;
+    pointer-events: none;
+}
+
+.es-navbar {
+    pointer-events: auto;
+    max-width: 1320px;
+    margin: 0 auto;
+    background: rgba(13, 11, 22, 0.76);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 999px;
+    padding: 0.55rem 0.75rem 0.55rem 1.25rem;
+    box-shadow: 0 12px 38px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.es-navbar.is-scrolled {
+    background: rgba(9, 7, 16, 0.92);
+    border-color: rgba(139, 92, 246, 0.32);
+}
+
+.es-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: #fff;
+    font-family: var(--es-font-display);
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+}
+
+.es-brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--es-violet) 0%, var(--es-magenta) 100%);
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.45);
+    flex-shrink: 0;
+}
+
+.es-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.es-nav-link {
+    color: var(--es-text-soft);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.es-nav-link:hover,
+.es-nav-link.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Buttons */
+.es-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 999px;
+    padding: 0.65rem 1.35rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.es-btn:active {
+    transform: translateY(1px);
+}
+
+.es-btn-sm {
+    padding: 0.45rem 1rem;
+    font-size: 0.82rem;
+}
+
+.es-btn-lg {
+    padding: 0.85rem 1.8rem;
+    font-size: 0.98rem;
+}
+
+.es-btn-primary {
+    background: linear-gradient(135deg, var(--es-violet) 0%, var(--es-magenta) 100%);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+}
+
+.es-btn-primary:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(217, 70, 239, 0.40);
+}
+
+.es-btn-glass {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    backdrop-filter: blur(10px);
+}
+
+.es-btn-glass:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px);
+}
+
+.es-btn-danger-glass {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.32);
+    color: #fca5a5;
+}
+
+.es-btn-danger-glass:hover {
+    background: rgba(239, 68, 68, 0.22);
+    color: #fff;
+}
+
+/* ============================================================
+   CINEMATIC HERO SECTION — Full-width photography background
+   ============================================================ */
+.es-hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 2rem 0 3rem;
+    overflow: hidden;
+}
+
+/* Background photo layer */
+.es-hero-bg-photo {
+    position: absolute;
+    inset: 0;
+    background-image:
+        url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1920&q=80');
+    background-size: cover;
+    background-position: center 30%;
+    background-attachment: fixed;
+    transform: scale(1.04);
+    transition: transform 8s ease-out;
+}
+
+.es-hero-bg-photo.is-loaded {
+    transform: scale(1.0);
+}
+
+/* Dark cinematic overlay — purple-black gradient */
+.es-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to bottom,
+            rgba(7, 6, 11, 0.55) 0%,
+            rgba(14, 8, 32, 0.68) 40%,
+            rgba(7, 6, 11, 0.92) 100%),
+        linear-gradient(to right,
+            rgba(7, 6, 11, 0.70) 0%,
+            transparent 60%);
+    pointer-events: none;
+}
+
+/* Violet glow burst (top-center) */
+.es-hero-glow {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 55% 45% at 55% 0%, rgba(124, 58, 237, 0.26) 0%, transparent 70%),
+        radial-gradient(ellipse 35% 30% at 85% 20%, rgba(217, 70, 239, 0.14) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* Subtle grid mesh */
+.es-hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 85% 70% at 50% 50%, #000 20%, transparent 80%);
+    pointer-events: none;
+}
+
+.es-hero-title {
+    font-family: var(--es-font-display);
+    font-weight: 800;
+    font-size: clamp(2.8rem, 6.5vw, 5.4rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: #fff;
+    margin: 1.25rem 0;
+    text-shadow: 0 2px 40px rgba(0, 0, 0, 0.5);
+}
+
+.es-hero-subtitle {
+    font-size: clamp(1rem, 1.5vw, 1.18rem);
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 580px;
+    line-height: 1.65;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Live Stats Strip */
+.es-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.25rem;
+    margin-top: 2.25rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.es-stat-num {
+    font-family: var(--es-font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+}
+
+.es-stat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.55);
+    margin-top: 0.2rem;
+}
+
+/* ============================================================
+   3D STAGE RING — Reference 4 inspired, pure CSS 3D
+   ============================================================ */
+.es-stage-3d-wrap {
+    position: relative;
+    perspective: 1100px;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.es-stage-floor {
+    position: absolute;
+    bottom: 14px;
+    width: 320px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.55) 0%, rgba(217, 70, 239, 0.22) 45%, transparent 72%);
+    filter: blur(14px);
+    transform: rotateX(68deg);
+    pointer-events: none;
+}
+
+.es-stage-ring {
+    position: relative;
+    width: 260px;
+    height: 310px;
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.es-stage-panel {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1.35rem;
+    background: linear-gradient(155deg, rgba(28, 22, 51, 0.94) 0%, rgba(12, 10, 22, 0.96) 100%);
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(124, 58, 237, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    backface-visibility: hidden;
+}
+
+.es-stage-panel--back-l {
+    transform: translateX(-125px) translateZ(-95px) rotateY(28deg) scale(0.84);
+    opacity: 0.72;
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.es-stage-panel--back-r {
+    transform: translateX(125px) translateZ(-95px) rotateY(-28deg) scale(0.84);
+    opacity: 0.72;
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.es-stage-panel--front {
+    transform: translateZ(36px);
+}
+
+/* ============================================================
+   COUNTDOWN TIMER — Reference 1 inspired
+   ============================================================ */
+.es-countdown-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.es-countdown-box {
+    min-width: 72px;
+    padding: 0.75rem 0.9rem;
+    border-radius: 14px;
+    background: rgba(20, 16, 36, 0.85);
+    border: 1px solid rgba(139, 92, 246, 0.32);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    backdrop-filter: blur(12px);
+}
+
+.es-countdown-val {
+    font-family: var(--es-font-mono);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+}
+
+.es-countdown-lbl {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--es-text-muted);
+    margin-top: 0.35rem;
+}
+
+/* ============================================================
+   3D COVERFLOW CAROUSEL — Reference 1 / Reference 4 inspired
+   5 visible cards, perspective rotation, enlarged central card
+   ============================================================ */
+.es-carousel-stage {
+    position: relative;
+    height: 460px;
+    perspective: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.es-carousel-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.es-carousel-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 400px;
+    margin-top: -200px;
+    margin-left: -150px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: #fff;
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+.es-carousel-card.is-active {
+    border-color: rgba(217, 70, 239, 0.70);
+    box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.85),
+        0 0 50px rgba(124, 58, 237, 0.42),
+        0 0 1px rgba(217, 70, 239, 0.6);
+}
+
+/* =====================
+   CAROUSEL CARD ART AREA — Photo backgrounds
+   ===================== */
+.es-carousel-art {
+    position: relative;
+    flex: 0 0 220px;
+    height: 220px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+/* After pseudo-element for dark overlay on card art */
+.es-carousel-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+        rgba(7, 6, 11, 0.20) 0%,
+        rgba(7, 6, 11, 0.55) 100%);
+    pointer-events: none;
+}
+
+/* Zoom effect on hover (applied from parent) */
+.es-carousel-card:hover .es-carousel-art {
+    background-size: 108%;
+    transition: background-size 0.5s ease;
+}
+
+/* Category-specific photographic backgrounds */
+.es-carousel-art--CONCERT {
+    background-image: url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600&q=80');
+}
+
+.es-carousel-art--SPORTS {
+    background-image: url('https://images.unsplash.com/photo-1540747913346-19212a4a0cce?w=600&q=80');
+}
+
+.es-carousel-art--TECHNOLOGY {
+    background-image: url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&q=80');
+}
+
+.es-carousel-art--EDUCATION {
+    background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80');
+}
+
+.es-carousel-art--FESTIVAL {
+    background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80');
+}
+
+.es-carousel-art--OTHER {
+    background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80');
+}
+
+/* Fallback gradient if image fails to load */
+.es-carousel-art--CONCERT { background-color: #2e1065; }
+.es-carousel-art--SPORTS { background-color: #1e1b4b; }
+.es-carousel-art--TECHNOLOGY { background-color: #171230; }
+.es-carousel-art--EDUCATION { background-color: #24143d; }
+.es-carousel-art--FESTIVAL { background-color: #1a0a2e; }
+
+/* Card info panel (bottom 45%) */
+.es-carousel-info {
+    flex: 1;
+    padding: 1rem 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(160deg, #18113a 0%, #0d0a1e 100%);
+}
+
+/* Date pill sits on top of image, z above overlay */
+.es-date-pill {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    padding: 0.4rem 0.55rem;
+    border-radius: 12px;
+    background: rgba(7, 6, 11, 0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    line-height: 1.05;
+    position: relative;
+    z-index: 2;
+}
+
+.es-date-pill strong {
+    font-family: var(--es-font-display);
+    font-size: 1.05rem;
+    color: #fff;
+}
+
+.es-date-pill span {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: #d8b4fe;
+    font-weight: 700;
+}
+
+.es-badge-cat {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(7, 6, 11, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #e9d5ff;
+    backdrop-filter: blur(6px);
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
+}
+
+.es-carousel-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    background: rgba(14, 12, 24, 0.90);
+    backdrop-filter: blur(14px);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.es-carousel-nav-btn:hover {
+    background: var(--es-violet);
+    border-color: var(--es-magenta);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.es-carousel-nav-btn.prev { left: 0.5rem; }
+.es-carousel-nav-btn.next { right: 0.5rem; }
+
+/* ============================================================
+   MARQUEE STRIP — Reference 2 inspired
+   ============================================================ */
+.es-marquee {
+    border-top: 1px solid var(--es-border);
+    border-bottom: 1px solid var(--es-border);
+    background: linear-gradient(90deg, rgba(124, 58, 237, 0.16) 0%, rgba(217, 70, 239, 0.14) 50%, rgba(124, 58, 237, 0.16) 100%);
+    padding: 0.85rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.es-marquee-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+    animation: esMarquee 28s linear infinite;
+}
+
+.es-marquee:hover .es-marquee-track {
+    animation-play-state: paused;
+}
+
+.es-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--es-font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #f3e8ff;
+}
+
+@keyframes esMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   CATEGORY CARDS — With photographic backgrounds
+   ============================================================ */
+.es-category-card {
+    position: relative;
+    border-radius: var(--es-radius-lg);
+    min-height: 190px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.es-category-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+    z-index: 0;
+}
+
+.es-category-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+        rgba(7, 6, 11, 0.90) 0%,
+        rgba(14, 8, 32, 0.60) 50%,
+        rgba(0, 0, 0, 0.20) 100%);
+    z-index: 1;
+    transition: background 0.3s ease;
+}
+
+.es-category-card:hover {
+    color: #fff;
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 36px rgba(124, 58, 237, 0.25);
+}
+
+.es-category-card:hover::before {
+    transform: scale(1.08);
+}
+
+.es-category-card:hover::after {
+    background: linear-gradient(to top,
+        rgba(7, 6, 11, 0.95) 0%,
+        rgba(14, 8, 32, 0.65) 45%,
+        rgba(0, 0, 0, 0.25) 100%);
+}
+
+/* Category photo backgrounds */
+.es-cat--concert::before {
+    background-image: url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=700&q=80');
+}
+
+.es-cat--sports::before {
+    background-image: url('https://images.unsplash.com/photo-1540747913346-19212a4a0cce?w=700&q=80');
+}
+
+.es-cat--technology::before {
+    background-image: url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700&q=80');
+}
+
+.es-cat--education::before {
+    background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=700&q=80');
+}
+
+.es-cat--festival::before {
+    background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700&q=80');
+}
+
+.es-cat--sports::before { background-color: #1e1b4b; }
+.es-cat--concert::before { background-color: #2e1065; }
+.es-cat--technology::before { background-color: #171230; }
+.es-cat--education::before { background-color: #24143d; }
+.es-cat--festival::before { background-color: #1a0a2e; }
+
+.es-category-body {
+    position: relative;
+    z-index: 2;
+    padding: 1.4rem 1.6rem 1.4rem;
+}
+
+.es-category-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    background: rgba(139, 92, 246, 0.22);
+    border: 1px solid rgba(139, 92, 246, 0.42);
+    color: #e9d5ff;
+    margin-bottom: 0.6rem;
+}
+
+/* ============================================================
+   EVENT GRID CARDS — With photographic category backgrounds
+   ============================================================ */
+.es-event-card {
+    background: var(--es-surface);
+    border: 1px solid var(--es-border);
+    border-radius: var(--es-radius-md);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.es-event-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--es-border-violet);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.es-event-card-top {
+    height: 160px;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--es-surface-2);
+    transition: background-size 0.4s ease;
+}
+
+.es-event-card-top::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+        rgba(7, 6, 11, 0.20) 0%,
+        rgba(7, 6, 11, 0.60) 100%);
+    pointer-events: none;
+}
+
+.es-event-card:hover .es-event-card-top {
+    background-size: 108%;
+}
+
+.es-event-card-top > * { position: relative; z-index: 1; }
+
+/* Category photo backgrounds on event grid cards */
+.es-event-top--CONCERT {
+    background-image: url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=500&q=75');
+}
+
+.es-event-top--SPORTS {
+    background-image: url('https://images.unsplash.com/photo-1540747913346-19212a4a0cce?w=500&q=75');
+}
+
+.es-event-top--TECHNOLOGY {
+    background-image: url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500&q=75');
+}
+
+.es-event-top--EDUCATION {
+    background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=500&q=75');
+}
+
+.es-event-top--FESTIVAL {
+    background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=500&q=75');
+}
+
+/* ============================================================
+   ANIMATED DIGITAL TICKET STUB — Reference 3 inspired
+   ============================================================ */
+.es-ticket-stub {
+    position: relative;
+    background: linear-gradient(145deg, #1e133b 0%, #0e0a1c 58%, #26103e 100%);
+    border: 1px solid rgba(217, 70, 239, 0.42);
+    border-radius: 20px;
+    padding: 1.75rem;
+    color: #fff;
+    box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.65),
+        0 0 36px rgba(124, 58, 237, 0.25);
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    overflow: hidden;
+    animation: esGlowPulse 3.5s ease-in-out infinite;
+}
+
+.es-ticket-stub::before,
+.es-ticket-stub::after {
+    content: "";
+    position: absolute;
+    top: 58%;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--es-bg);
+    border: 1px solid rgba(217, 70, 239, 0.35);
+    z-index: 2;
+}
+
+.es-ticket-stub::before { left: -13px; }
+.es-ticket-stub::after { right: -13px; }
+
+@keyframes esGlowPulse {
+    0%, 100% {
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(124, 58, 237, 0.25);
+        border-color: rgba(217, 70, 239, 0.42);
+    }
+    50% {
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), 0 0 55px rgba(124, 58, 237, 0.42), 0 0 18px rgba(217, 70, 239, 0.3);
+        border-color: rgba(217, 70, 239, 0.70);
+    }
+}
+
+.es-ticket-divider {
+    border-top: 2px dashed rgba(255, 255, 255, 0.18);
+    margin: 1.25rem 0;
+}
+
+/* Animated barcode shimmer */
+.es-barcode-wrap {
+    position: relative;
+    overflow: hidden;
+}
+
+.es-barcode-shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(217, 70, 239, 0.18) 45%,
+        rgba(139, 92, 246, 0.25) 50%,
+        rgba(217, 70, 239, 0.18) 55%,
+        transparent 100%);
+    animation: esBarcodeShimmer 2.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes esBarcodeShimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(200%); }
+}
+
+/* ============================================================
+   GLASS PANELS & PORTAL CARDS
+   ============================================================ */
+.es-panel {
+    background: var(--es-surface);
+    border: 1px solid var(--es-border);
+    border-radius: var(--es-radius-md);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.es-panel-glass {
+    background: rgba(20, 16, 36, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--es-border-strong);
+    border-radius: var(--es-radius-lg);
+    box-shadow: var(--es-shadow-card);
+}
+
+/* ============================================================
+   DARK FORM CONTROLS
+   ============================================================ */
+.es-body .form-control,
+.es-body .form-select {
+    background-color: rgba(10, 8, 18, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border-radius: 10px;
+}
+
+.es-body .form-control:focus,
+.es-body .form-select:focus {
+    background-color: rgba(14, 11, 26, 0.95);
+    border-color: var(--es-violet-bright);
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+}
+
+.es-body .form-control::placeholder {
+    color: #6e678a;
+}
+
+.es-body .input-group-text {
+    background-color: rgba(20, 16, 36, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--es-text-muted);
+}
+
+/* ============================================================
+   DARK TABLES
+   ============================================================ */
+.es-table-wrap .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--es-text-soft);
+    --bs-table-border-color: var(--es-border);
+    --bs-table-hover-bg: rgba(139, 92, 246, 0.08);
+    --bs-table-hover-color: #fff;
+}
+
+.es-table-wrap .table thead th {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--es-text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    border-bottom: 1px solid var(--es-border);
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+}
+
+/* ============================================================
+   DARK MODALS
+   ============================================================ */
+.es-body .modal-content {
+    background: #141024;
+    border: 1px solid var(--es-border-strong);
+    color: var(--es-text);
+    border-radius: 20px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+}
+
+.es-body .modal-header,
+.es-body .modal-footer {
+    border-color: var(--es-border);
+}
+
+.es-body .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* ============================================================
+   PORTAL SUB-NAVIGATION PILLS
+   ============================================================ */
+.es-portal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(20, 16, 36, 0.7);
+    border: 1px solid var(--es-border);
+    border-radius: 14px;
+}
+
+.es-portal-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--es-text-muted);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.es-portal-nav-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.es-portal-nav-link.active {
+    color: #fff;
+    background: linear-gradient(135deg, var(--es-violet) 0%, var(--es-magenta) 100%);
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+}
+
+/* ============================================================
+   STATUS BADGES
+   ============================================================ */
+.es-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.es-status--approved {
+    background: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.es-status--pending {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.es-status--rejected {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.es-status--info {
+    background: rgba(139, 92, 246, 0.16);
+    color: #d8b4fe;
+    border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.es-footer {
+    background: #050408;
+    border-top: 1px solid var(--es-border);
+    padding: 4rem 0 2rem;
+    color: var(--es-text-muted);
+}
+
+.es-footer a {
+    color: var(--es-text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.es-footer a:hover {
+    color: #fff;
+}
+
+/* ============================================================
+   SCROLL REVEAL ANIMATIONS
+   ============================================================ */
+.es-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.es-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered children delay */
+.es-reveal-stagger > *:nth-child(1) { transition-delay: 0.05s; }
+.es-reveal-stagger > *:nth-child(2) { transition-delay: 0.12s; }
+.es-reveal-stagger > *:nth-child(3) { transition-delay: 0.19s; }
+.es-reveal-stagger > *:nth-child(4) { transition-delay: 0.26s; }
+.es-reveal-stagger > *:nth-child(5) { transition-delay: 0.33s; }
+
+/* ============================================================
+   SECTION DECORATIVE ELEMENTS
+   ============================================================ */
+.es-section-glow {
+    position: absolute;
+    width: 600px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+    filter: blur(40px);
+}
+
+/* ============================================================
+   TRENDING EVENT CARD — Horizontal list style
+   ============================================================ */
+.es-trending-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: rgba(20, 16, 36, 0.60);
+    border: 1px solid var(--es-border);
+    border-radius: var(--es-radius-md);
+    text-decoration: none;
+    color: #fff;
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.es-trending-card:hover {
+    color: #fff;
+    transform: translateX(4px);
+    border-color: var(--es-border-violet);
+    background: rgba(28, 22, 51, 0.80);
+}
+
+.es-trending-num {
+    font-family: var(--es-font-mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--es-text-muted);
+    min-width: 28px;
+}
+
+.es-trending-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--es-surface-2);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 991.98px) {
+    .es-hero {
+        min-height: 70vh;
+    }
+    .es-hero-bg-photo {
+        background-attachment: scroll;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .es-navbar {
+        border-radius: 20px;
+    }
+    .es-hero {
+        min-height: 100svh;
+        padding: 1rem 0 3rem;
+    }
+    .es-carousel-stage {
+        height: 400px;
+    }
+    .es-carousel-card {
+        width: 260px;
+        height: 360px;
+        margin-top: -180px;
+        margin-left: -130px;
+    }
+    .es-carousel-art {
+        flex: 0 0 190px;
+        height: 190px;
+    }
+    .es-stage-3d-wrap {
+        display: none;
+    }
+    .es-category-card {
+        min-height: 160px;
+    }
+}
+
+/* ============================================================
+   REDUCED MOTION SUPPORT
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .es-marquee-track {
+        animation: none;
+    }
+    .es-ticket-stub {
+        animation: none;
+    }
+    .es-barcode-shimmer {
+        animation: none;
+    }
+    .es-hero-bg-photo {
+        background-attachment: scroll;
+        transform: none !important;
+        transition: none;
+    }
+    .es-carousel-card,
+    .es-stage-ring,
+    .es-reveal,
+    .es-btn,
+    .es-event-card,
+    .es-category-card {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+    }
+    .es-reveal {
+        opacity: 1;
+    }
+    .es-category-card::before {
+        transition: none;
+    }
+}

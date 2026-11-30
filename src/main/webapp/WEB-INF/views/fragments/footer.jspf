@@ -1,0 +1,56 @@
+<footer class="es-footer mt-auto">
+    <div class="container">
+        <div class="row g-4 pb-4 border-bottom" style="border-color: rgba(255,255,255,0.08) !important;">
+            <div class="col-lg-4">
+                <a class="es-brand mb-3 d-inline-flex" href="${pageContext.request.contextPath}/">
+                    <span class="es-brand-mark" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="9" stroke="white" stroke-width="2.2"/>
+                            <path d="M8 12.5L11 15.5L16.5 9" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span>Event<span class="es-text-accent">Sphere</span></span>
+                </a>
+                <p class="small mb-3" style="max-width: 320px; line-height: 1.65;">
+                    A modern event discovery, ticketing, and production platform engineered with Java 25, Jakarta EE 10, and PostgreSQL.
+                </p>
+                <div class="d-flex gap-2">
+                    <a href="${pageContext.request.contextPath}/events" class="es-btn es-btn-glass es-btn-sm">Explore Catalog</a>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <h6 class="text-white fw-bold small text-uppercase mb-3" style="letter-spacing: 0.08em;">Discover</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                    <li><a href="${pageContext.request.contextPath}/events">All Events</a></li>
+                    <li><a href="${pageContext.request.contextPath}/events?category=CONCERT">Concerts &amp; Music</a></li>
+                    <li><a href="${pageContext.request.contextPath}/events?category=SPORTS">Sports &amp; Arena</a></li>
+                    <li><a href="${pageContext.request.contextPath}/events?category=TECHNOLOGY">Technology</a></li>
+                    <li><a href="${pageContext.request.contextPath}/events?category=EDUCATION">Education</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <h6 class="text-white fw-bold small text-uppercase mb-3" style="letter-spacing: 0.08em;">Platform Portals</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                    <li><a href="${pageContext.request.contextPath}/login">Sign In</a></li>
+                    <li><a href="${pageContext.request.contextPath}/register">Create Account</a></li>
+                    <li><a href="${pageContext.request.contextPath}/attendee/dashboard">Attendee Portal</a></li>
+                    <li><a href="${pageContext.request.contextPath}/organizer/dashboard">Organizer Studio</a></li>
+                    <li><a href="${pageContext.request.contextPath}/admin/dashboard">Admin Control Center</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <h6 class="text-white fw-bold small text-uppercase mb-3" style="letter-spacing: 0.08em;">Host With Us</h6>
+                <p class="small mb-3">Launch your next concert, tournament, summit, or campus showcase with real-time ticket inventory.</p>
+                <a href="${pageContext.request.contextPath}/register?role=EVENT_ORGANIZER" class="es-btn es-btn-primary es-btn-sm">
+                    <i class="bi bi-megaphone-fill"></i> Start Organizing
+                </a>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center pt-4 small">
+            <span>&copy; 2026 EventSphere. Built with Jakarta EE 10 &amp; Tomcat 10.1.</span>
+            <span class="text-muted">Midnight Edition &bull; Accessible &amp; Responsive</span>
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="${pageContext.request.contextPath}/assets/js/eventsphere.js"></script>

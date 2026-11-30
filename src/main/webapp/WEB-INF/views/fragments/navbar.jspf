@@ -1,0 +1,67 @@
+<a href="#main-content" class="es-skip-link">Skip to main content</a>
+<header class="es-navbar-wrap">
+    <nav id="esNavbar" class="navbar navbar-expand-lg es-navbar" aria-label="Primary Navigation">
+        <div class="container-fluid px-1">
+            <a class="es-brand" href="${pageContext.request.contextPath}/">
+                <span class="es-brand-mark" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="9" stroke="white" stroke-width="2.2"/>
+                        <path d="M8 12.5L11 15.5L16.5 9" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span>Event<span class="es-text-accent">Sphere</span></span>
+            </a>
+
+            <button class="navbar-toggler border-0 text-white shadow-none" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#esNavbarCollapse" aria-controls="esNavbarCollapse"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="esNavbarCollapse">
+                <ul class="es-nav-links mx-auto my-2 my-lg-0 flex-column flex-lg-row">
+                    <li><a class="es-nav-link" href="${pageContext.request.contextPath}/">Home</a></li>
+                    <li><a class="es-nav-link" href="${pageContext.request.contextPath}/events">Events</a></li>
+                    <li><a class="es-nav-link" href="${pageContext.request.contextPath}/events?category=CONCERT">Concerts</a></li>
+                    <li><a class="es-nav-link" href="${pageContext.request.contextPath}/events?category=SPORTS">Sports</a></li>
+                    <li><a class="es-nav-link" href="${pageContext.request.contextPath}/events?category=TECHNOLOGY">Tech &amp; Edu</a></li>
+                </ul>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 justify-content-lg-end mt-2 mt-lg-0">
+                    <c:choose>
+                        <c:when test="${not empty sessionScope.user and sessionScope.user.role == 'EVENT_ORGANIZER'}">
+                            <a href="${pageContext.request.contextPath}/organizer/events?action=create" class="es-btn es-btn-glass es-btn-sm">
+                                <i class="bi bi-plus-circle"></i> Create Event
+                            </a>
+                        </c:when>
+                        <c:when test="${empty sessionScope.user}">
+                            <a href="${pageContext.request.contextPath}/register?role=EVENT_ORGANIZER" class="es-btn es-btn-glass es-btn-sm">
+                                <i class="bi bi-plus-circle"></i> Create Event
+                            </a>
+                        </c:when>
+                    </c:choose>
+
+                    <c:choose>
+                        <c:when test="${not empty sessionScope.user}">
+                            <a href="${pageContext.request.contextPath}${sessionScope.user.role.dashboardUrl}"
+                               class="es-btn es-btn-primary es-btn-sm">
+                                <i class="bi bi-grid-1x2-fill"></i>
+                                <span>Dashboard</span>
+                            </a>
+                            <a href="${pageContext.request.contextPath}/logout"
+                               class="es-btn es-btn-danger-glass es-btn-sm" title="Sign Out">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span class="d-lg-none">Sign Out</span>
+                            </a>
+                        </c:when>
+                        <c:otherwise>
+                            <a href="${pageContext.request.contextPath}/login" class="es-btn es-btn-primary es-btn-sm">
+                                <i class="bi bi-person-fill"></i> Sign In
+                            </a>
+                        </c:otherwise>
+                    </c:choose>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
